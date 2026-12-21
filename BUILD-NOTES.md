@@ -1,4 +1,4 @@
-# Windows x64 portable preview · v0.1.0-beta.2
+# Windows x64 portable preview · v0.1.0-beta.3
 
 ## Source and provenance
 
@@ -23,4 +23,4 @@ Use the base-server versions of password-manager and plcsim-worker in the assemb
 
 See LICENSE, LICENSE-MIT and THIRD_PARTY_NOTICES.md. The portable archive includes licenses/files.txt with SHA-256 and NuGet provenance. 244 dependency files matched their original package contents. Microsoft .NET runtime and libraries use the MIT terms included with the runtime. The MCP C# SDK (© Model Context Protocol a Series of LF Projects, LLC) includes Apache-2.0 and MIT notices. MimeMapping, Newtonsoft.Json and Siemens.Simatic.S7.Webserver.API notices are included separately.
 
-Use only a dedicated shared directory accessible to trusted users. The bridge is read-only by default. Treat any process with write access to this directory as a potential MCP client. No live engineering writes were tested for this release.
+Use only a dedicated shared directory accessible to trusted users. The Chinese one-click launcher enables read-write access. Start-ReadOnly.cmd remains read-only. Start-Portal.ps1 checks the bundled licenses/files.txt digest before staging the server. When packaging a custom build, regenerate this list and its SHA-256 constant for your own binaries. Treat any process with write access to this directory as a potential MCP client. No live engineering writes were tested for this release.

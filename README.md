@@ -1,16 +1,18 @@
 # ProcessHMI-MCP
 
-**[下载 Windows x64 免安装预览版](https://github.com/liuwei2715/ProcessHMI-MCP/releases/download/v0.1.0-beta.2/ProcessHMI-MCP-win-x64.zip)** · [中文快速开始](QUICKSTART.md) · [English](README.en.md)
+**[下载 Windows x64 免安装预览版](https://github.com/liuwei2715/ProcessHMI-MCP/releases/download/v0.1.0-beta.3/ProcessHMI-MCP-win-x64.zip)** · [中文快速开始](QUICKSTART.md) · [English](README.en.md)
 
 ## 平时怎么用？
 
-**已经配好“启动博图MCP”快捷方式？** 在虚拟机里打开要看的博图工程，双击 **启动博图MCP**，黑窗口别关。回到自己电脑，直接对 Codex 说：
+在虚拟机里打开博图工程，**双击「启动博图MCP」**，黑窗口别关。回到自己电脑直接问 Codex：
 
-> 帮我看看博图现在打开的是哪个工程，里面有哪些 PLC 和触摸屏？只看，不要改。
+> 先告诉我博图打开的是哪个工程，里面有哪些 PLC 和触摸屏？只看，不要改。
 
-窗口还在正常运行，就不用再点一次。换个对话也不用重新配置。先核对工程名，再让 Codex 继续操作。
+已经在运行就不用再点。新版会自己找到共享文件夹，不用每次输入地址。
 
-**刚下载，找不到这个快捷方式？** Beta 2 压缩包里自带的是只读启动器 `Start-ReadOnly.cmd`，直接双击会让你输入共享路径。[第一次安装看这里](QUICKSTART.md#setup)。已经能连上了，可以[把路径存进桌面快捷方式](QUICKSTART.md#shortcut)，以后双击就行。
+**第一次用？** 把免安装包解压到 VMware 专用共享文件夹，给 Codex 配好一次。看[大白话安装教程](QUICKSTART.md)。
+
+**注意：中文启动器会开启读写权限**，可以修改工程。请只在隔离的练习环境里使用，先核对工程路径。只想看时请用 `Start-ReadOnly.cmd`，不要同时运行两个启动器。
 
 ---
 
@@ -61,7 +63,7 @@ git apply ../ProcessHMI-MCP/dynamic-widget.patch
 {"command":"python","args":["C:\\ProcessHMI-MCP\\client.py","D:\\McpSessions"]}
 ~~~
 
-先检查 tools/list 和 get_project_status。默认只读。需要编辑时，关闭旧桥接，在隔离的工程副本上测试，启动时追加参数 `-EditProject 'C:\Demo\Demo.ap21'`。该模式开放上游读写工具，权限超出 HMI 编辑范围。共享目录内的请求没有独立身份验证，任何能写入该目录的进程都可能调用服务端。不要连接生产设备。每个目录只运行一个桥接实例。
+以上手动命令默认只读。先检查 tools/list 和 get_project_status。需要编辑时，关闭旧桥接，在隔离的工程副本上测试，启动时追加参数 `-EditProject 'C:\Demo\Demo.ap21'`。该模式开放上游读写工具，权限超出 HMI 编辑范围。共享目录内的请求没有独立身份验证，任何能写入该目录的进程都可能调用服务端。不要连接生产设备。每个目录只运行一个桥接实例。
 
 ## 扩展
 

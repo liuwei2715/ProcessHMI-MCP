@@ -1,7 +1,7 @@
 ﻿param(
     [Parameter(Mandatory)][string]$Sessions,
     [Parameter(Mandatory)][string]$Server,
-    [string]$EditProject
+    [string]$EditProject, [switch]$ReadWrite
 )
 $ErrorActionPreference = 'Stop'
 $sessions = (Resolve-Path -LiteralPath $Sessions).ProviderPath
@@ -17,7 +17,7 @@ try {
     throw "Cannot create, rename or delete session files under $sessions. Check VMware sharing and Windows permissions. $($_.Exception.Message)"
 }
 $exe = (Resolve-Path -LiteralPath $Server).ProviderPath
-$serverArgs = '--access-mode read-only'
+$serverArgs = if ($ReadWrite) { "--access-mode read-write" } else { "--access-mode read-only" }
 if ($PSBoundParameters.ContainsKey('EditProject')) {
     $project = Get-Item -LiteralPath $EditProject
     if ($project.PSIsContainer -or $project.Extension -ne '.ap21') { throw 'Expected a V21 project file' }
@@ -73,4 +73,3 @@ while ($true) {
     }
     Start-Sleep -Milliseconds 80
 }
-

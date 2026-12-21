@@ -8,3 +8,4 @@ __pycache__/
 /server/
 *.zip
 *.sha256
+project.txt

@@ -1,8 +1,8 @@
 # ProcessHMI-MCP source preview
 
-[Windows x64 portable preview](https://github.com/liuwei2715/ProcessHMI-MCP/releases/download/v0.1.0-beta.2/ProcessHMI-MCP-win-x64.zip) · [Build notes](BUILD-NOTES.md) · [中文](README.md)
+[Windows x64 portable preview](https://github.com/liuwei2715/ProcessHMI-MCP/releases/download/v0.1.0-beta.3/ProcessHMI-MCP-win-x64.zip) · [Build notes](BUILD-NOTES.md) · [中文](README.md)
 
-For the local portable preview, extract all files inside the VM, double-click Start-ReadOnly.cmd and enter a dedicated writable VMware shared folder path. Keep the window open. On the host, use client.py with the matching host folder. The source repository excludes server binaries.
+Extract the portable ZIP into a dedicated trusted VMware shared folder. Run client.py on the host without arguments. In the VM, double-click 启动博图MCP.cmd for **read-write** access. Both use the sessions folder beside the scripts. The launcher checks TIA_MCP_PROJECT_PATH, project.txt and then the most recently modified .ap21 under Documents/Automation. Verify the target before editing. For read-only use, run Start-ReadOnly.cmd instead and supply the same sessions path. Never share this directory with untrusted users or connect production equipment.
 
 This extension connects a Python 3 stdio client to a TIA Portal V21 server in a Windows VM through a trusted VMware shared folder. See [README.md](README.md) for exact commands and configuration.
 
