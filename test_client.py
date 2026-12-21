@@ -28,7 +28,7 @@ class AdapterTests(unittest.TestCase):
             result = c.create_widget(args)
             self.assertEqual(result["name"], "hmi_write")
             self.assertIs(result["arguments"]["dryRun"], True)
-            self.assertEqual(result["arguments"]["operations"][0]["containedTypeValue"], model)
+            self.assertEqual(result["arguments"]["operations"][0]["containedTypeValue"], "extended." + model)
             for invalid in [dict(width=0), dict(widgetType="unknown"), dict(dryRun="false")]:
                 with self.assertRaises(ValueError):
                     c.create_widget({**args, **invalid})

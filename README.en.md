@@ -17,4 +17,4 @@ For an optional source build, use Git and the SDK specified by upstream global.j
 
 The adapter exposes hmi_dynamic_layout and hmi_widget_bindings when hmi_write is available. The patched schema also enables hmi_create_widget. Import the corresponding ProcessHMI V1.0 assets separately. Preview with dryRun=true before writing. Verify changes before saving.
 
-Run python -m unittest -v. A fresh build and live VM validation remain pending. The upstream AGPL-3.0 license is included. Review licensing for added scripts and parameter definitions before redistribution.
+Run python -m unittest -v. A fresh build and live VM validation remain pending. The upstream AGPL-3.0 license is included. Source license: AGPL-3.0-only. See LICENSE-MIT and THIRD_PARTY_NOTICES.md for upstream credits. Widget and parameter names identify compatible interfaces. No graphics library is included.

@@ -1,6 +1,6 @@
 # ProcessHMI-MCP
 
-[免安装包快速开始](QUICKSTART.md) · [English](README.en.md)
+[已有服务端的启动步骤](QUICKSTART.md) · [English](README.en.md)
 
 源码仓库不包含服务端二进制文件。已有完整服务端时可将其放入本目录下的 server 文件夹，双击 Start-ReadOnly.cmd 启动。
 
@@ -63,4 +63,4 @@ git apply ../ProcessHMI-MCP/dynamic-widget.patch
 
 ## 来源和许可
 
-补丁修改上游 7 个 C# 文件，增加自定义部件类型传递。保留上游 AGPL-3.0 许可文本，见 LICENSE。公开分发前需确认新增脚本的授权及第三方参数定义的分发条件。
+补丁修改上游 7 个 C# 文件，增加自定义部件类型传递。保留上游 AGPL-3.0 许可文本，见 LICENSE。本仓库按 AGPL-3.0-only 提供源码。上游署名见 [LICENSE-MIT](LICENSE-MIT) 和 [第三方说明](THIRD_PARTY_NOTICES.md)。客户端使用部件类型和参数名称与 ProcessHMI V1.0 互操作，图形库需自行取得。
