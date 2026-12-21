@@ -1,6 +1,8 @@
 # ProcessHMI-MCP
 
-[已有服务端的启动步骤](QUICKSTART.md) · [English](README.en.md)
+**[下载 Windows x64 免安装预览版](https://github.com/liuwei2715/ProcessHMI-MCP/releases/download/v0.1.0-beta.2/ProcessHMI-MCP-win-x64.zip)** · [中文快速开始](QUICKSTART.md) · [English](README.en.md)
+
+虚拟机端自带 .NET 10 运行时。宿主机仍需 Python 3，虚拟机需博图 V21 和 Openness。默认只读。请使用隔离的测试工程。打包来源和验证范围见 [构建说明](BUILD-NOTES.md)。
 
 源码仓库不包含服务端二进制文件。已有完整服务端时可将其放入本目录下的 server 文件夹，双击 Start-ReadOnly.cmd 启动。
 

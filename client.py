@@ -152,7 +152,7 @@ def create_widget(a):
     if type(dry)!=bool or name(a['widgetType']) not in MODELS:
         raise ValueError('Invalid preview flag or widget type')
     op=dict(operationId='placeWidget',operation='create_screen_item',itemType='HmiCustomWidgetContainer',
-            containedTypeValue='extended.' + a['widgetType'])
+            containedTypeValue=a['widgetType'])
     for key in ['hmiName','screenName','itemName']:op[key]=name(a[key])
     for key in ['left','top','width','height']:
         if type(a[key])!=int or not spec['properties'][key]['minimum']<=a[key]<=32767:

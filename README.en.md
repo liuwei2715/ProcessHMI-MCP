@@ -1,6 +1,6 @@
 # ProcessHMI-MCP source preview
 
-[中文](README.md)
+[Windows x64 portable preview](https://github.com/liuwei2715/ProcessHMI-MCP/releases/download/v0.1.0-beta.2/ProcessHMI-MCP-win-x64.zip) · [Build notes](BUILD-NOTES.md) · [中文](README.md)
 
 For the local portable preview, extract all files inside the VM, double-click Start-ReadOnly.cmd and enter a dedicated writable VMware shared folder path. Keep the window open. On the host, use client.py with the matching host folder. The source repository excludes server binaries.
 

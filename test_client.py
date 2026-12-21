@@ -22,13 +22,16 @@ class AdapterTests(unittest.TestCase):
 
     def test_models(self):
         self.assertEqual(len(c.MODELS), 17)
+        from pathlib import Path
+        patch = Path(__file__).with_name("dynamic-widget.patch").read_text(encoding="utf-8")
         for model in c.MODELS:
+            self.assertIn(f'"{model}"', patch)
             args = dict(hmiName="HMI", screenName="Demo", itemName="Part",
                         widgetType=model, left=0, top=0, width=80, height=80)
             result = c.create_widget(args)
             self.assertEqual(result["name"], "hmi_write")
             self.assertIs(result["arguments"]["dryRun"], True)
-            self.assertEqual(result["arguments"]["operations"][0]["containedTypeValue"], "extended." + model)
+            self.assertEqual(result["arguments"]["operations"][0]["containedTypeValue"], model)
             for invalid in [dict(width=0), dict(widgetType="unknown"), dict(dryRun="false")]:
                 with self.assertRaises(ValueError):
                     c.create_widget({**args, **invalid})
