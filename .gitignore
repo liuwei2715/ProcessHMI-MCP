@@ -1,0 +1,10 @@
+/build/
+__pycache__/
+*.pyc
+/sessions/
+*.log
+*.ap21
+.env
+/server/
+*.zip
+*.sha256
