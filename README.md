@@ -2,11 +2,30 @@
 
 **[下载 Windows x64 免安装预览版](https://github.com/liuwei2715/ProcessHMI-MCP/releases/download/v0.1.0-beta.2/ProcessHMI-MCP-win-x64.zip)** · [中文快速开始](QUICKSTART.md) · [English](README.en.md)
 
-虚拟机端自带 .NET 10 运行时。宿主机仍需 Python 3，虚拟机需博图 V21 和 Openness。默认只读。请使用隔离的测试工程。打包来源和验证范围见 [构建说明](BUILD-NOTES.md)。
+## 第一次用？先看这个大白话版
 
-源码仓库不包含服务端二进制文件。已有完整服务端时可将其放入本目录下的 server 文件夹，双击 Start-ReadOnly.cmd 启动。
+假设你平时在自己的电脑上用 Codex，博图 V21 装在 VMware 虚拟机里。这个工具能让你直接问 Codex：
 
-面向 TIA Portal V21 和 WinCC Unified 的 VMware 共享目录桥接与扩展补丁。当前为源码预览版。宿主机使用 Python 3，虚拟机使用 Windows PowerShell 和已安装的 TIA Portal V21 Openness。
+> 帮我看看博图现在打开的是哪个工程，里面有哪些 PLC 和触摸屏？只看，不要改。
+
+第一次用，先拿一个练习工程试试。按下面四步走，**不用自己编译程序，也不用另外装 .NET**。
+
+1. **自己电脑上**：点上面的“下载 Windows x64 免安装预览版”，解压后找到 `client.py`。电脑上还要有 Python 3。
+2. **两边共用一个空文件夹**：在自己电脑上新建 `D:\McpSessions`，用 VMware 把它共享给虚拟机，允许读写。两边靠这个文件夹传话，博图工程不用搬进去。
+3. **虚拟机里**：把同一个压缩包完整解压，打开博图和练习工程。双击 `Start-ReadOnly.cmd`，输入 `\\vmware-host\Shared Folders\McpSessions`，按回车。**黑窗口别关。**
+4. **回到自己电脑**：第一次要告诉 Codex 去哪里找 `client.py` 和共享文件夹。[点这里看配置怎么填，有可复制的例子](QUICKSTART.md#codex)。配置好后，新开一个对话，问上面那句话。
+
+**怎么知道连上了？** 看 Codex 报出的工程名、设备名，能不能和博图左侧的项目树对上。只看到工具列表，还不能说明它已经读到了工程。
+
+**以后每次都要重新弄吗？** 文件位置没变，共享和 Codex 配置通常只设一次。虚拟机重启后，重新打开工程、启动黑窗口就行。默认只能查看，不能改程序。
+
+[从下载到第一次提问，跟着一步一步做 →](QUICKSTART.md)
+
+---
+
+## 技术说明
+
+本项目通过 VMware 共享文件夹连接宿主机与虚拟机中的 TIA Portal V21，提供 WinCC Unified 扩展补丁。虚拟机需要 Openness。免安装包内置 .NET 10 运行时，GitHub 自动生成的源码包不含服务端。打包来源和验证范围见 [构建说明](BUILD-NOTES.md)。
 
 ## 已有完整服务端
 
